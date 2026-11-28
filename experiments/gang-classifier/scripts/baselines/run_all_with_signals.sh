@@ -3,7 +3,7 @@
 # 批量运行 GNN baseline + signal features（独有选择器 one-hot）
 # 使用 precomputed one-hot 数据集
 # ==============================================================
-BASE_DIR="/path/to/sgbuilder-data/SGBuilderExp/GangClassifier/scripts/baselines"
+BASE_DIR="$(cd -- "$(dirname -- "$0")" && pwd)" || exit 1
 OUTPUT_DIR="$BASE_DIR/output"
 DATASET_WITH_SIGNALS="/tmp/pyg_dataset_with_signals.pt"
 DATASET_ENHANCED="/tmp/pyg_subgraphs_dataset_named.pt"
@@ -20,7 +20,7 @@ echo "信号特征数据集就绪"
 
 # === Step 1: 构建增强测试集 ===
 echo "构建增强测试集..."
-python3 /path/to/sgbuilder-data/SGBuilderExp/GangClassifier/scripts/build_balanced_test_set.py
+python3 "$BASE_DIR/../build_balanced_test_set.py"
 
 # === Step 2: 运行各 baseline（不加权） ===
 # 注意：每个 baseline 现在都从 dataset 读取 signal_feat，无需额外参数

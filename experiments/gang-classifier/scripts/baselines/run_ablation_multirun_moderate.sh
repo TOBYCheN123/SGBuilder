@@ -4,8 +4,8 @@
 #   cd /path/to/sgbuilder-data/SGBuilderExp/GangClassifier/scripts/baselines
 #   nohup bash run_ablation_multirun_moderate.sh > output/moderate/ablation/run_multirun.log 2>&1 &
 
-BASE=/path/to/sgbuilder-data/SGBuilderExp/GangClassifier/scripts/baselines
-cd $BASE
+BASE="$(cd -- "$(dirname -- "$0")" && pwd)" || exit 1
+cd -- "$BASE" || exit 1
 
 echo "=== Ablation Multi-Run on Moderate 179 ==="
 echo "Started: $(date)"

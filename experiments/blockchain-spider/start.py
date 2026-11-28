@@ -12,6 +12,7 @@ def parse_args():
     parser.add_argument('--strategy', type=str, required=True, help='爬取策略')
     parser.add_argument('--api-keys', type=str, required=True, 
                        help='API密钥，多个密钥用逗号分隔 (例如: key1,key2,key3)')
+    parser.add_argument('--seeds-file', default='sampled_seeds_1000.txt', help='One seed address per line')
     parser.add_argument('--start-num', type=int, required=True, help='起始序号')
     parser.add_argument('--end-num', type=int, required=True, help='结束序号')
     
@@ -105,7 +106,7 @@ if __name__ == "__main__":
     END_NUM = args.end_num
 
     # 读取txt并转为列表
-    with open('sampled_seeds_1000.txt', 'r') as f:
+    with open(args.seeds_file, 'r', encoding='utf-8') as f:
         all_seeds = f.read().splitlines()[START_NUM:END_NUM]
     
     # 输出目录

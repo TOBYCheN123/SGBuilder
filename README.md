@@ -33,12 +33,12 @@ The address lists, alerts, datasets and model files are supplied separately. The
 
 | Directory | Contents |
 | --- | --- |
-| [`data-preparation`](experiments/data-preparation) | Transaction collection, connected-component construction, and tabular model training from PhishingCrawler. |
-| [`phishcatllm`](experiments/phishcatllm) | Alert categorization, topic modeling baselines, and evaluation. |
-| [`weighted-appr`](experiments/weighted-appr) | Weighted graph expansion, heuristic comparisons, the Python historical expander, and the Maven/JanusGraph incremental expander. |
-| [`expander-0131`](experiments/expander-0131) and [`expander-0203`](experiments/expander-0203) | Offline expansion experiment snapshots and batch entry points. The February folder includes the node12 batch variant `run-node12.sh`. |
+| [`data-preparation`](experiments/data-preparation) | Transaction collection, two connected-component builders, tabular model training, and graph and heuristic analysis from PhishingCrawler. |
+| [`phishcatllm`](experiments/phishcatllm) | Alert categorization, topic modeling baselines, evaluation, and the companion [Txformer experiment](experiments/phishcatllm/txformer). |
+| [`weighted-appr`](experiments/weighted-appr) | Weighted graph expansion, heuristic comparisons, ground-truth integration, the Python historical expander, and the Maven/JanusGraph incremental expander. |
+| [`expander-0130`](experiments/expander-0130), [`expander-0131`](experiments/expander-0131), [`expander-0131-node12`](experiments/expander-0131-node12), and [`expander-0203`](experiments/expander-0203) | Expansion snapshots and batch entry points. The January 31 snapshots use different heuristics and transaction clients. The February folder includes the node12 batch variant `run-node12.sh`. |
 | [`ethereum-heist`](experiments/ethereum-heist) | EthereumHeist expansion entry points and providers. |
-| [`blockchain-spider`](experiments/blockchain-spider) | BlockchainSpider/Scrapy runners for APPR, TTRRedirect and BFS. Upstream license and documentation are in this directory. |
+| [`blockchain-spider`](experiments/blockchain-spider) | BlockchainSpider/Scrapy runners for APPR, TTRRedirect and BFS. Pass `--seeds-file` to `start.py` for an alternate seed list. The older serial APPR runner is `start_legacy.py`. Upstream license and documentation are in this directory. |
 | [`gang-classifier`](experiments/gang-classifier) | Dataset preparation, GNN and text baselines, and ablation scripts. |
 | [`lifetime`](experiments/lifetime) | Gang lifetime analysis. |
 
